@@ -105,6 +105,10 @@ jobs:
         DEV=workspace/device/xiaomi/luming
         sed -i '/PRODUCT_STATIC_BOOT_CONTROL_HAL/,/^    libcutils$/d' $DEV/device.mk
         sed -i 's#vendor/omni/config/common.mk#vendor/twrp/config/common.mk#' $DEV/omni_luming.mk
+        mkdir -p $DEV/prebuilt
+        if [ ! -s $DEV/prebuilt/kernel ]; then
+          : > $DEV/prebuilt/kernel
+        fi
         echo '--- device.mk'
         cat $DEV/device.mk
         echo '--- omni_luming.mk'
