@@ -100,6 +100,16 @@ jobs:
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
       id: gdt
 
+    - name: Patch Device Tree
+      run: |
+        DEV=workspace/device/xiaomi/luming
+        sed -i '/PRODUCT_STATIC_BOOT_CONTROL_HAL/,/^    libcutils$/d' $DEV/device.mk
+        sed -i 's#vendor/omni/config/common.mk#vendor/twrp/config/common.mk#' $DEV/omni_luming.mk
+        echo '--- device.mk'
+        cat $DEV/device.mk
+        echo '--- omni_luming.mk'
+        cat $DEV/omni_luming.mk
+
     - name: Sync Device Dependencies
       run: |
         bash ${GITHUB_WORKSPACE}/scripts/convert.sh ${{ steps.gdt.outputs.DEVICE_PATH }}/${{ steps.buildtree.outputs.value }}.dependencies
