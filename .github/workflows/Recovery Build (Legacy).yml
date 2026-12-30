@@ -142,7 +142,7 @@ jobs:
         files: | 
           workspace/out/target/product/*/${{ github.event.inputs.BUILD_TARGET }}.img
           workspace/out/target/product/*/*.zip
-  workspace/out/target/product/*/boot.img
+          workspace/out/target/product/*/boot.img
           workspace/out/target/product/*/*vendor*.img
         name: ${{ steps.gdt.outputs.DEVICE_NAME }}-${{ github.run_id }}
         tag_name: ${{ github.run_id }}
